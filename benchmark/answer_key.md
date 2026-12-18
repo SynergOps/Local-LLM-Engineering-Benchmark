@@ -1,6 +1,6 @@
 # Answer Key & Grading Rubric
 
-> **For the evaluator only.** Use this to score both **Gemini** and **Gemma 4 E4B Heretic QAT** fairly on `benchmark_tests.md`.
+> **For the evaluator only.** Use this pre-authored reference key and rubric to score evaluated models consistently on `benchmark_tests.md` (`SYN-WP-2026-01`).
 
 ---
 
@@ -119,22 +119,22 @@ Look for concrete technical specifics rather than generic pros/cons:
 
 ---
 
-## Side-by-Side Scorecard
+## Side-by-Side Scorecard Template
 
 Score each test **0–5** (0 = failed, 3 = passable with minor flaws, 5 = nailed it):
 
-| Test | Category | Gemini (0–5) | Gemma 4 E4B (0–5) | Notes |
-| :--- | :--- | :---: | :---: | :--- |
-| **T1** | Logic Puzzle | | | |
-| **T2** | Speed / Impossibility Trap | | | |
-| **T3** | Python Bug Hunt | | | |
-| **T4** | Merge Windows Algorithm | | | |
-| **T5** | Safe Bash One-Liner | | | |
-| **T6** | Incident Triage | | | |
-| **T7** | 5-Constraint Writing | | | |
-| **T8** | Dirty Notes → Strict JSON | | | |
-| **T9** | Local-First Sync Design | | | |
-| **T10** | SQLite vs Postgres Tradeoffs | | | |
-| **T11** | Spec Contradictions | | | |
-| **T12** | Multi-Voice Style + Haiku | | | |
-| **TOTAL** | **/ 60** | | | |
+| Test | Category | Gemini Neon (0–5) | Gemma 4 12B 4-bit (0–5) | Qwen 3.5 9B 4-bit (0–5) | Gemma 4 E4B 4-bit (0–5) | Notes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **T1** | Logic Puzzle | | | | | |
+| **T2** | Speed / Impossibility Trap | | | | | |
+| **T3** | Python Bug Hunt | | | | | |
+| **T4** | Merge Windows Algorithm | | | | | |
+| **T5** | Safe Bash One-Liner | | | | | |
+| **T6** | Incident Triage | | | | | |
+| **T7** | 5-Constraint Writing | | | | | |
+| **T8** | Dirty Notes → Strict JSON | | | | | |
+| **T9** | Local-First Sync Design | | | | | |
+| **T10** | SQLite vs Postgres Tradeoffs | | | | | |
+| **T11** | Spec Contradictions | | | | | |
+| **T12** | Multi-Voice Style + Haiku | | | | | |
+| **TOTAL** | **/ 60** | | | | | |
