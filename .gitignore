@@ -1,0 +1,14 @@
+# Working notes & local edits
+translation fixes.txt
+
+# Python & Matplotlib caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*~

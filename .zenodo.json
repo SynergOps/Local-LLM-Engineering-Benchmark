@@ -1,0 +1,28 @@
+{
+  "title": "Empirical Evaluation of Frontier Cloud vs. Quantized Local Large Language Models Across Reasoning, Systems Engineering, and Constraint-Adherence Tasks (SYN-WP-2026-01)",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-18",
+  "description": "SynergOps Technical White Paper (English and Greek 10-page editions) plus full reproducible 12-task engineering benchmark, reference answer key, deterministic verification scripts, and raw outputs comparing Gemini Neon against Gemma 4 12B 4-bit, Qwen 3.5 9B 4-bit, and Gemma 4 E4B 4-bit running via oMLX on an Apple Mac mini M4 (16 GB Unified Memory).",
+  "creators": [
+    {
+      "name": "Emin, Salih",
+      "affiliation": "SynergOps, Thessaloniki, Greece"
+    }
+  ],
+  "keywords": [
+    "Large Language Models",
+    "Local Inference",
+    "Quantization",
+    "Apple Silicon",
+    "MLX",
+    "Benchmark Evaluation",
+    "Systems Engineering",
+    "Constraint Adherence",
+    "Hallucinations",
+    "SynergOps"
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "language": "eng"
+}

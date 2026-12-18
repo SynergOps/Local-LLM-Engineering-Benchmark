@@ -1,0 +1,4 @@
+- First, one side sends a hello signal to start the new connection.
+- Next, the other side replies back to confirm that it heard it.
+- Then, the first side sends a final ack back to finish it.
+- Can this basic process create a stable link for the two peers?

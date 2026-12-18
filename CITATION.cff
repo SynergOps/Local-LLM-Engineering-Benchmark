@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, dataset, or white paper, please cite it using the metadata below."
+type: report
+title: "Empirical Evaluation of Frontier Cloud vs. Quantized Local Large Language Models Across Reasoning, Systems Engineering, and Constraint-Adherence Tasks"
+version: "1.0.0"
+date-released: "2026-12-18"
+authors:
+  - family-names: "Emin"
+    given-names: "Salih"
+    email: "sali@synergops.gr"
+    affiliation: "SynergOps, Thessaloniki, Greece"
+repository-code: "https://github.com/synergops/local-llm-engineering-benchmark"
+url: "https://github.com/synergops/local-llm-engineering-benchmark"
+license: "CC-BY-4.0"
+keywords:
+  - Large Language Models
+  - Local Inference
+  - Apple Silicon
+  - MLX
+  - Quantization
+  - Benchmark Evaluation
+  - Systems Engineering
+  - Constraint Adherence
+  - Hallucinations
+abstract: >-
+  A controlled 12-task, 60-point systems engineering, reasoning, and constraint-adherence
+  benchmark comparing a frontier cloud baseline (Gemini Neon) against three 4-bit
+  MLX-community open-weight local models (Gemma 4 12B 4-bit, Qwen 3.5 9B 4-bit,
+  Gemma 4 E4B 4-bit) hosted via oMLX on a dedicated Apple Mac mini M4 (16 GB Unified
+  Memory) and queried over NetBird from Hermes on a Lenovo ThinkBook 16p. Includes
+  both English and Greek 10-page white papers, raw model outputs, reference answer
+  key, and deterministic verification scripts.
