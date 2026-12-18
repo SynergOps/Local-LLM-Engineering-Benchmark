@@ -6,11 +6,8 @@
 
 [![English White Paper (PDF)](https://img.shields.io/badge/White%20Paper%20(EN)-PDF%20(10%20pages)-1D4ED8?style=for-the-badge)](reports/SYN-WP-2026-01_EN.pdf)
 [![Greek White Paper (PDF)](https://img.shields.io/badge/Λευκή%20Βίβλος%20(EL)-PDF%20(10%20σελίδες)-0F766E?style=for-the-badge)](reports/SYN-WP-2026-01_EL.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25401066.svg)](https://doi.org/10.5281/zenodo.25401066)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-475569?style=for-the-badge)](LICENSE)
-
-<!-- After enabling Zenodo and publishing Release v1.0, replace this comment with your Zenodo DOI badge:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
 
 ---
 
@@ -118,9 +115,12 @@ If you reference this benchmark or white paper, please cite:
   number      = {SYN-WP-2026-01},
   year        = {2026},
   month       = dec,
-  url         = {https://github.com/synergops/local-llm-engineering-benchmark}
+  doi         = {10.5281/zenodo.25401067},
+  url         = {https://github.com/SynergOps/Local-LLM-Engineering-Benchmark}
 }
 ```
+
+*(Concept DOI always resolving to the latest version: [10.5281/zenodo.25401066](https://doi.org/10.5281/zenodo.25401066) · Version `v1.0` DOI: [10.5281/zenodo.25401067](https://doi.org/10.5281/zenodo.25401067).)*
 
 ---
 
