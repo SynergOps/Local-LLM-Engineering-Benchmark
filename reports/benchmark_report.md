@@ -6,7 +6,7 @@
 **Grading Reference:** [`../benchmark/answer_key.md`](../benchmark/answer_key.md)  
 **White Paper PDFs:** [`SYN-WP-2026-01_EN.pdf`](SYN-WP-2026-01_EN.pdf) (EN) · [`SYN-WP-2026-01_EL.pdf`](SYN-WP-2026-01_EL.pdf) (EL)
 
-**Testbed Architecture:** All three local models (`Gemma 4 12B 4-bit`, `Qwen 3.5 9B 4-bit`, `Gemma 4 E4B 4-bit`) are **MLX-community 4-bit builds** served via **oMLX** on a dedicated **Apple Mac mini M4 (10-core CPU, 10-core GPU, 16-core Neural Engine, 16 GB LPDDR5X Unified Memory, 120 GB/s)** and queried remotely from **Hermes** on a **Lenovo ThinkBook 16p** over a private **NetBird** mesh VPN. **Gemini Neon** serves as the frontier cloud reference ceiling.
+**Testbed Architecture:** All three local models are **Hugging Face `mlx-community` 4-bit builds** ([`mlx-community/gemma-4-12B-4bit`](https://huggingface.co/mlx-community/gemma-4-12B-4bit), [`mlx-community/Qwen3.5-9B-4bit`](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit), [`mlx-community/gemma-4-e4b-4bit`](https://huggingface.co/mlx-community/gemma-4-e4b-4bit)) served via **oMLX** on a dedicated **Apple Mac mini M4 (10-core CPU, 10-core GPU, 16-core Neural Engine, 16 GB LPDDR5X Unified Memory, 120 GB/s)** and queried remotely from **Hermes** on a **Lenovo ThinkBook 16p** over a private **NetBird** mesh VPN. **Gemini Neon** serves as the frontier cloud reference ceiling.
 
 ---
 
@@ -15,9 +15,9 @@
 | Rank | Model | Score | Percentage | Output Size | Efficiency | Artifact Path |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
 | **1** | **Gemini Neon** *(Cloud)* | **60 / 60** | **100.0%** | 22.8 KB | **2.63 pt/KB** | `results/gemini-neon/gemini_answers.md` |
-| **2** | **Gemma 4 12B 4-bit** | **41 / 60** | **68.3%** | 23.5 KB | **1.74 pt/KB** | `results/gemma4-12b-4bit/T1–T12_answer.md` |
-| **3** | **Qwen 3.5 9B 4-bit** | **37 / 60** | **61.7%** | 62.3 KB | **0.59 pt/KB** | `results/qwen3.5-9b-4bit/t1–t12_solution.md` |
-| **4** | **Gemma 4 E4B 4-bit** | **31 / 60** | **51.7%** | 18.5 KB | **1.68 pt/KB** | `results/gemma4-e4b-4bit/T1–T12_solution.md` |
+| **2** | **[Gemma 4 12B 4-bit](https://huggingface.co/mlx-community/gemma-4-12B-4bit)** | **41 / 60** | **68.3%** | 23.5 KB | **1.74 pt/KB** | `results/gemma4-12b-4bit/T1–T12_answer.md` |
+| **3** | **[Qwen 3.5 9B 4-bit](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)** | **37 / 60** | **61.7%** | 62.3 KB | **0.59 pt/KB** | `results/qwen3.5-9b-4bit/t1–t12_solution.md` |
+| **4** | **[Gemma 4 E4B 4-bit](https://huggingface.co/mlx-community/gemma-4-e4b-4bit)** | **31 / 60** | **51.7%** | 18.5 KB | **1.68 pt/KB** | `results/gemma4-e4b-4bit/T1–T12_solution.md` |
 
 ---
 

@@ -629,7 +629,7 @@ html = f"""<!DOCTYPE html>
     Τα συμπιεσμένα/κβαντισμένα ανοιχτών βαρών Μεγάλα Γλωσσικά Μοντέλα (LLMs, 4B–12B παραμέτρων) που εκτελούνται τοπικά σε προσωπικούς υπολογιστές υιοθετούνται ολοένα και περισσότερο ως εναλλακτικές λύσεις που προστατεύουν το απόρρητο και έχουν μηδενικό οριακό κόστος, έναντι των κορυφαίων μοντέλων νέφους (cloud) στις ροές εργασίας προγραμματιστών που βασίζονται στο τερματικό. Ωστόσο, οι τυπικοί δημόσιοι πίνακες κατάταξης σπάνια απομονώνουν πρακτικές περιπτώσεις αστοχίας που συναντώνται στην καθημερινή μηχανική λογισμικού, όπως η ασφάλεια διαφυγής κελύφους (shell-escaping safety), η διαλογή περιστατικών βάσει αρχείων καταγραφής με παραπλανητικά στοιχεία (red herrings), οι ταυτόχρονοι αρνητικοί περιορισμοί στη συγγραφή και ο αρχιτεκτονικός σχεδιασμός υπό αυστηρούς περιορισμούς μνήμης.
   </p>
   <p>
-    Σχεδιάζουμε και εκτελούμε ένα ελεγχόμενο benchmark 12 δοκιμασιών (60 βαθμών) σε έξι θεματικούς τομείς—Λογική &amp; Μαθηματικά, Κώδικας &amp; Debugging, Linux/Shell &amp; Ops Triage, Αυστηρή Τήρηση Οδηγιών &amp; JSON, Αρχιτεκτονική Συστημάτων και Συμπίεση/Δημιουργικότητα—αξιολογώντας ένα μοντέλο αναφοράς cloud (<strong>Gemini Neon</strong>) έναντι τριών 4-bit MLX open-weight μοντέλων (<strong>Gemma 4 12B 4-bit</strong>, <strong>Qwen 3.5 9B 4-bit</strong> και <strong>Gemma 4 E4B 4-bit</strong>) που εξυπηρετούνται μέσω <strong>oMLX</strong> σε αποκλειστικό <strong>Apple Mac mini M4 (16 GB Unified Memory)</strong> και καλούνται απομακρυσμένα από το <strong>Hermes</strong> μέσω ιδιωτικού δικτύου <strong>NetBird</strong>. Οι απαντήσεις βαθμολογούνται βάσει προκαθορισμένου κλειδιού αναφοράς, σε συνδυασμό με ντετερμινιστικούς αυτοματοποιημένους ελέγχους εγκυρότητας JSON, χρονικών υπολογισμών, ορίων λέξεων/γραμμάτων και συλλαβών.
+    Σχεδιάζουμε και εκτελούμε ένα ελεγχόμενο benchmark 12 δοκιμασιών (60 βαθμών) σε έξι θεματικούς τομείς—Λογική &amp; Μαθηματικά, Κώδικας &amp; Debugging, Linux/Shell &amp; Ops Triage, Αυστηρή Τήρηση Οδηγιών &amp; JSON, Αρχιτεκτονική Συστημάτων και Συμπίεση/Δημιουργικότητα—αξιολογώντας ένα μοντέλο αναφοράς cloud (<strong>Gemini Neon</strong>) έναντι τριών 4-bit Hugging Face <code>mlx-community</code> open-weight μοντέλων (<strong>Gemma 4 12B 4-bit</strong>, <strong>Qwen 3.5 9B 4-bit</strong> και <strong>Gemma 4 E4B 4-bit</strong>) που εξυπηρετούνται μέσω <strong>oMLX</strong> σε αποκλειστικό <strong>Apple Mac mini M4 (16 GB Unified Memory)</strong> και καλούνται απομακρυσμένα από το <strong>Hermes</strong> μέσω ιδιωτικού δικτύου <strong>NetBird</strong>. Οι απαντήσεις βαθμολογούνται βάσει προκαθορισμένου κλειδιού αναφοράς, σε συνδυασμό με ντετερμινιστικούς αυτοματοποιημένους ελέγχους εγκυρότητας JSON, χρονικών υπολογισμών, ορίων λέξεων/γραμμάτων και συλλαβών.
   </p>
   <p>
     Το Gemini Neon επιτυγχάνει <strong>60/60 (100,0%)</strong> με μηδενικές ψευδαισθήσεις (hallucinations). Μεταξύ των τοπικών μοντέλων, το <strong>Gemma 4 12B 4-bit</strong> προηγείται με <strong>41/60 (68,3%)</strong>, υπερτερώντας του <strong>Qwen 3.5 9B</strong> (<strong>37/60, 61,7%</strong>) και του <strong>Gemma 4 E4B</strong> (<strong>31/60, 51,7%</strong>). Καθοριστικό εύρημα αποτελεί η αντίστροφη σχέση μεταξύ φλυαρίας (verbosity) και αξιοπιστίας στα μεσαία τοπικά μοντέλα: το Qwen 3.5 9B παρήγαγε 2,7× μεγαλύτερο όγκο εξόδου από το Gemma 4 12B (62,3 KB έναντι 23,5 KB· 0,59 έναντι 1,74 βαθμούς/KB), ενώ εισάγει λειτουργικές ψευδαισθήσεις υψηλής σοβαρότητας (π.χ. προτείνοντας την παράμετρο <code>vm.panic_on_oom=1</code>). Ενώ τα τοπικά μοντέλα 9B–12B επιτυγχάνουν ισοδυναμία με το Gemini Neon στην παραγωγική λογική και στις μαθηματικές παγίδες (10/10), και τα τρία τοπικά μοντέλα αποτυγχάνουν να παράγουν διοχετεύσεις Bash ασφαλείς ως προς τον χαρακτήρα NUL (NUL-safe Bash pipelines) ή να εντοπίσουν το παραπλανητικό στοιχείο στα αρχεία καταγραφής (logging red herring). Καταλήγουμε με συγκεκριμένες κατευθυντήριες γραμμές δρομολόγησης για υβριδικές ροές εργασίας μηχανικής συστημάτων (cloud και τοπικού περιβάλλοντος) και δημοσιεύουμε την πλήρη σουίτα δοκιμών (Παράρτημα Α), το κλειδί απαντήσεων αναφοράς (Παράρτημα Β) και το τεχνικό γλωσσάριο (Παράρτημα Γ) για λόγους αναπαραγωγιμότητας.
@@ -652,7 +652,7 @@ html = f"""<!DOCTYPE html>
   <thead>
     <tr>
       <th>Μοντέλο</th>
-      <th>Κατηγορία &amp; Υλικό Δοκιμών</th>
+      <th>Πηγή Μοντέλου (HF / Cloud)</th>
       <th>Τρόπος Εκτέλεσης</th>
       <th class="num">Μέγεθος</th>
       <th class="num">Βαθμ./KB</th>
@@ -660,14 +660,14 @@ html = f"""<!DOCTYPE html>
     </tr>
   </thead>
   <tbody>
-    <tr><td><strong>Gemini Neon</strong></td><td>Μοντέλο Αναφοράς Cloud</td><td>Τυφλή εκτέλεση</td><td class="num">22,8 KB</td><td class="num"><strong>2,63</strong></td><td><code>results/gemini-neon/gemini_answers.md</code></td></tr>
-    <tr><td><strong>Gemma 4 12B 4-bit</strong></td><td>Τοπικό 12B MLX 4-bit (oMLX, Mac mini M4)</td><td>12 απομονωμένα αρχεία</td><td class="num">23,5 KB</td><td class="num">1,74</td><td><code>results/gemma4-12b-4bit/T1–T12_answer.md</code></td></tr>
-    <tr><td><strong>Qwen 3.5 9B 4-bit</strong></td><td>Τοπικό 9B MLX 4-bit (oMLX, Mac mini M4)</td><td>12 απομονωμένα αρχεία</td><td class="num">62,3 KB</td><td class="num">0,59</td><td><code>results/qwen3.5-9b-4bit/t1–t12_solution.md</code></td></tr>
-    <tr><td><strong>Gemma 4 E4B 4-bit</strong></td><td>Τοπικό 4B MLX 4-bit (oMLX, Mac mini M4)</td><td>12 απομονωμένα αρχεία</td><td class="num">18,5 KB</td><td class="num">1,68</td><td><code>results/gemma4-e4b-4bit/T1–T12_solution.md</code></td></tr>
+    <tr><td><strong>Gemini Neon</strong></td><td>Μοντέλο Αναφοράς Cloud (Google)</td><td>Τυφλή εκτέλεση</td><td class="num">22,8 KB</td><td class="num"><strong>2,63</strong></td><td><code>results/gemini-neon/gemini_answers.md</code></td></tr>
+    <tr><td><strong>Gemma 4 12B 4-bit</strong></td><td>HF: <a href="https://huggingface.co/mlx-community/gemma-4-12B-4bit" style="color:#1D4ED8;text-decoration:none;"><code>mlx-community/gemma-4-12B-4bit</code></a></td><td>12 απομονωμένα αρχεία</td><td class="num">23,5 KB</td><td class="num">1,74</td><td><code>results/gemma4-12b-4bit/T1–T12_answer.md</code></td></tr>
+    <tr><td><strong>Qwen 3.5 9B 4-bit</strong></td><td>HF: <a href="https://huggingface.co/mlx-community/Qwen3.5-9B-4bit" style="color:#1D4ED8;text-decoration:none;"><code>mlx-community/Qwen3.5-9B-4bit</code></a></td><td>12 απομονωμένα αρχεία</td><td class="num">62,3 KB</td><td class="num">0,59</td><td><code>results/qwen3.5-9b-4bit/t1–t12_solution.md</code></td></tr>
+    <tr><td><strong>Gemma 4 E4B 4-bit</strong></td><td>HF: <a href="https://huggingface.co/mlx-community/gemma-4-e4b-4bit" style="color:#1D4ED8;text-decoration:none;"><code>mlx-community/gemma-4-e4b-4bit</code></a></td><td>12 απομονωμένα αρχεία</td><td class="num">18,5 KB</td><td class="num">1,68</td><td><code>results/gemma4-e4b-4bit/T1–T12_solution.md</code></td></tr>
   </tbody>
 </table>
-<p style="font-size: 7.3pt; color: #475569; margin-top: -4px;">
-  <strong>Αποσυζευγμένη Αρχιτεκτονική Τοπικών Δοκιμών:</strong> <em>Inference Host:</em> Apple Mac mini M4 — Apple M4 SoC (10-core CPU: 4P+6E, 10-core GPU, 16-core Neural Engine), 16 GB LPDDR5X Unified Memory (120 GB/s), εξυπηρετώντας μοντέλα 4-bit της κοινότητας MLX μέσω <strong>oMLX</strong>. <em>Client Host:</em> Lenovo ThinkBook 16p με <strong>Hermes</strong> μέσω ιδιωτικού mesh VPN <strong>NetBird</strong>, αφήνοντας τα 16 GB Unified Memory αποκλειστικά για inference.
+<p style="font-size: 7.25pt; color: #475569; margin-top: -4px;">
+  <strong>Αποσυζευγμένη Αρχιτεκτονική &amp; Πηγή Μοντέλων:</strong> <em>Inference Host:</em> Apple Mac mini M4 — Apple M4 SoC (10-core CPU: 4P+6E, 10-core GPU, 16-core Neural Engine), 16 GB LPDDR5X Unified Memory (120 GB/s), εξυπηρετώντας 4-bit βάρη από Hugging Face (HF) <code>mlx-community</code> μέσω <strong>oMLX</strong>. <em>Client Host:</em> Lenovo ThinkBook 16p με <strong>Hermes</strong> μέσω <strong>NetBird</strong>, αφήνοντας τα 16 GB Unified Memory αποκλειστικά για inference.
 </p>
 
 <!-- ==================== ΜΕΘΟΔΟΛΟΓΙΑ & ΠΟΣΟΤΙΚΑ ΑΠΟΤΕΛΕΣΜΑΤΑ ==================== -->
@@ -1194,8 +1194,8 @@ Dec 15 14:32:08 host systemd[1]: api-backend.service: Scheduled restart job, res
   <thead><tr><th>Προϊόν / Υπηρεσία</th><th>Ρόλος στην Αξιολόγηση</th></tr></thead>
   <tbody>
     <tr><td>Gemini Neon</td><td>Μοντέλο αιχμής cloud της Google· αξιολογήθηκε σε απομονωμένη τυφλή συνεδρία ως άνω όριο αναφοράς (60/60).</td></tr>
-    <tr><td>Gemma 4 (12B / E4B)</td><td>Οικογένεια open-weight τοπικών μοντέλων της Google· αξιολογήθηκε σε εκδόσεις 4-bit MLX μεσαίας (12B) και ελαφριάς (E4B) κλίμακας.</td></tr>
-    <tr><td>Qwen 3.5 (9B)</td><td>Open-weight μοντέλο 9 δισ. παραμέτρων της Alibaba· αξιολογήθηκε σε έκδοση 4-bit της κοινότητας MLX.</td></tr>
+    <tr><td>Gemma 4 (12B / E4B)</td><td>Οικογένεια open-weight τοπικών μοντέλων της Google από το Hugging Face (<a href="https://huggingface.co/mlx-community/gemma-4-12B-4bit" style="color:#1D4ED8;text-decoration:none;">gemma-4-12B-4bit</a> &amp; <a href="https://huggingface.co/mlx-community/gemma-4-e4b-4bit" style="color:#1D4ED8;text-decoration:none;">gemma-4-e4b-4bit</a>).</td></tr>
+    <tr><td>Qwen 3.5 (9B)</td><td>Open-weight μοντέλο 9 δισ. παραμέτρων της Alibaba από το Hugging Face (<a href="https://huggingface.co/mlx-community/Qwen3.5-9B-4bit" style="color:#1D4ED8;text-decoration:none;">mlx-community/Qwen3.5-9B-4bit</a>).</td></tr>
     <tr><td>oMLX</td><td>Ελαφρύς inference server για macOS που εξυπηρετεί μοντέλα Apple MLX μέσω HTTP API συμβατού με OpenAI.</td></tr>
     <tr><td>Hermes</td><td>Περιβάλλον πράκτορα τερματικού (agent harness) στο Lenovo ThinkBook 16p για την εκτέλεση των prompts του benchmark.</td></tr>
     <tr><td>NetBird / WireGuard</td><td>Ιδιωτικό peer-to-peer mesh VPN βασισμένο στην κρυπτογράφηση WireGuard, που συνέδεσε το client με το Mac mini M4.</td></tr>

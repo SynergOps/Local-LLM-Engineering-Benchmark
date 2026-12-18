@@ -22,12 +22,12 @@ To answer this with verifiable evidence, we ran a controlled **12-task, 60-point
 
 ### Headline Results
 
-| Rank | Model | Score | % Max | Output Size | Efficiency | Min. Hardware (4-bit, 8K–32K ctx) |
+| Rank | Model & Source | Score | % Max | Output Size | Efficiency | Min. Hardware (4-bit, 8K–32K ctx) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **1** | **Gemini Neon** *(Cloud Ceiling)* | **60 / 60** | **100.0%** | 22.8 KB | **2.63 pt/KB** | Online API only (0 GB local VRAM/disk) |
-| **2** | **Gemma 4 12B 4-bit** *(MLX)* | **41 / 60** | **68.3%** | 23.5 KB | **1.74 pt/KB** | 16 GB Unified RAM or 12 GB VRAM GPU (~8–9 GB disk) |
-| **3** | **Qwen 3.5 9B 4-bit** *(MLX)* | **37 / 60** | **61.7%** | 62.3 KB | **0.59 pt/KB** | 16 GB Unified RAM or 8–12 GB VRAM GPU (~6 GB disk) |
-| **4** | **Gemma 4 E4B 4-bit** *(MLX)* | **31 / 60** | **51.7%** | 18.5 KB | **1.68 pt/KB** | 8 GB Unified RAM or 6 GB VRAM GPU (~3.5–4 GB disk) |
+| **1** | **Gemini Neon** *(Google Cloud Ceiling)* | **60 / 60** | **100.0%** | 22.8 KB | **2.63 pt/KB** | Online API only (0 GB local VRAM/disk) |
+| **2** | **[Gemma 4 12B 4-bit](https://huggingface.co/mlx-community/gemma-4-12B-4bit)** *(HF MLX)* | **41 / 60** | **68.3%** | 23.5 KB | **1.74 pt/KB** | 16 GB Unified RAM or 12 GB VRAM GPU (~8–9 GB disk) |
+| **3** | **[Qwen 3.5 9B 4-bit](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)** *(HF MLX)* | **37 / 60** | **61.7%** | 62.3 KB | **0.59 pt/KB** | 16 GB Unified RAM or 8–12 GB VRAM GPU (~6 GB disk) |
+| **4** | **[Gemma 4 E4B 4-bit](https://huggingface.co/mlx-community/gemma-4-e4b-4bit)** *(HF MLX)* | **31 / 60** | **51.7%** | 18.5 KB | **1.68 pt/KB** | 8 GB Unified RAM or 6 GB VRAM GPU (~3.5–4 GB disk) |
 
 ![12-Test Performance Heatmap](assets/heatmap_12_tests.png)
 
@@ -48,7 +48,10 @@ To answer this with verifiable evidence, we ran a controlled **12-task, 60-point
 
 To eliminate cross-hardware variance and prevent client-side processes from competing for Unified Memory:
 
-- **Inference Host:** Dedicated **Apple Mac mini M4** (Apple M4 SoC: 10-core CPU [4P+6E], 10-core GPU, 16-core Neural Engine, **16 GB LPDDR5X Unified Memory**, 120 GB/s bandwidth), serving all three MLX-community 4-bit models via **oMLX**.
+- **Inference Host:** Dedicated **Apple Mac mini M4** (Apple M4 SoC: 10-core CPU [4P+6E], 10-core GPU, 16-core Neural Engine, **16 GB LPDDR5X Unified Memory**, 120 GB/s bandwidth), serving all three Hugging Face `mlx-community` 4-bit models via **oMLX**:
+  - `Gemma 4 12B 4-bit`: [huggingface.co/mlx-community/gemma-4-12B-4bit](https://huggingface.co/mlx-community/gemma-4-12B-4bit)
+  - `Qwen 3.5 9B 4-bit`: [huggingface.co/mlx-community/Qwen3.5-9B-4bit](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)
+  - `Gemma 4 E4B 4-bit`: [huggingface.co/mlx-community/gemma-4-e4b-4bit](https://huggingface.co/mlx-community/gemma-4-e4b-4bit)
 - **Client Host:** **Lenovo ThinkBook 16p** running the **Hermes** terminal agent harness, connecting to the Mac mini M4 over a private **NetBird** (WireGuard) mesh VPN.
 - **Frontier Reference Ceiling:** **Gemini Neon** executed in an isolated blind session without access to the reference answer key, establishing prompt solvability and an upper bound for local model calibration.
 

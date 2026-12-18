@@ -655,7 +655,7 @@ html = f"""<!DOCTYPE html>
     Quantized open-weight language models running on consumer hardware (4B–12B parameters) are increasingly adopted as privacy-preserving, zero-marginal-cost alternatives to frontier cloud models in terminal-based developer workflows. However, standard public leaderboards rarely isolate practical failure modes encountered in everyday software engineering, such as shell-escaping safety, log-based incident triage with red herrings, simultaneous negative writing constraints, and architecture design under strict memory budgets.
   </p>
   <p>
-    We design and execute a controlled 12-task, 60-point benchmark spanning six domains—Logic &amp; Math, Coding &amp; Debugging, Linux/Shell &amp; Ops Triage, Strict Instruction Following &amp; JSON, Systems Architecture, and Compression/Creativity—evaluating one frontier cloud baseline (<strong>Gemini Neon</strong>) against three 4-bit MLX-community open-weight models (<strong>Gemma 4 12B 4-bit</strong>, <strong>Qwen 3.5 9B 4-bit</strong>, and <strong>Gemma 4 E4B 4-bit</strong>) served via <strong>oMLX</strong> on a dedicated <strong>Apple Mac mini M4 (16 GB Unified Memory)</strong> and queried remotely from a <strong>Hermes</strong> client over a private <strong>NetBird</strong> mesh VPN. Responses are scored against a pre-authored reference rubric supplemented by deterministic automated verification for JSON validity, date arithmetic, word/letter constraints, and syllable counts.
+    We design and execute a controlled 12-task, 60-point benchmark spanning six domains—Logic &amp; Math, Coding &amp; Debugging, Linux/Shell &amp; Ops Triage, Strict Instruction Following &amp; JSON, Systems Architecture, and Compression/Creativity—evaluating one frontier cloud baseline (<strong>Gemini Neon</strong>) against three 4-bit Hugging Face <code>mlx-community</code> open-weight models (<strong>Gemma 4 12B 4-bit</strong>, <strong>Qwen 3.5 9B 4-bit</strong>, and <strong>Gemma 4 E4B 4-bit</strong>) served via <strong>oMLX</strong> on a dedicated <strong>Apple Mac mini M4 (16 GB Unified Memory)</strong> and queried remotely from a <strong>Hermes</strong> client over a private <strong>NetBird</strong> mesh VPN. Responses are scored against a pre-authored reference rubric supplemented by deterministic automated verification for JSON validity, date arithmetic, word/letter constraints, and syllable counts.
   </p>
   <p>
     Gemini Neon achieves a perfect <strong>60/60 (100.0%)</strong> with zero hallucinations. Among local models, <strong>Gemma 4 12B 4-bit</strong> leads at <strong>41/60 (68.3%)</strong>, outperforming <strong>Qwen 3.5 9B</strong> (<strong>37/60, 61.7%</strong>) and <strong>Gemma 4 E4B</strong> (<strong>31/60, 51.7%</strong>). Crucially, we observe an inverse relationship between verbosity and factual reliability among mid-sized local models: Qwen 3.5 9B generates 2.7× more output than Gemma 4 12B (62.3 KB vs. 23.5 KB; 0.59 vs. 1.74 pts/KB) while introducing high-severity operational hallucinations (e.g., recommending <code>vm.panic_on_oom=1</code>). While 9B–12B local models achieve parity with Gemini Neon on deductive logic and mathematical traps (10/10), all three local models fail to produce NUL-safe Bash pipelines or identify the logging red herring. We conclude with concrete routing guidelines for hybrid cloud–local engineering workflows and publish the complete test suite (Appendix A), reference answer key (Appendix B), and technical glossary (Appendix C) for reproducibility.
@@ -678,7 +678,7 @@ html = f"""<!DOCTYPE html>
   <thead>
     <tr>
       <th>Model</th>
-      <th>Class &amp; Hardware Testbed</th>
+      <th>Model Source (HF / Cloud)</th>
       <th>Execution Mode</th>
       <th class="num">Total Output</th>
       <th class="num">Pts / KB</th>
@@ -686,14 +686,14 @@ html = f"""<!DOCTYPE html>
     </tr>
   </thead>
   <tbody>
-    <tr><td><strong>Gemini Neon</strong></td><td>Frontier Cloud Baseline</td><td>Single blind run</td><td class="num">22.8 KB</td><td class="num"><strong>2.63</strong></td><td><code>results/gemini-neon/gemini_answers.md</code></td></tr>
-    <tr><td><strong>Gemma 4 12B 4-bit</strong></td><td>Local 12B MLX 4-bit (oMLX, Mac mini M4)</td><td>12 isolated files</td><td class="num">23.5 KB</td><td class="num">1.74</td><td><code>results/gemma4-12b-4bit/T1–T12_answer.md</code></td></tr>
-    <tr><td><strong>Qwen 3.5 9B 4-bit</strong></td><td>Local 9B MLX 4-bit (oMLX, Mac mini M4)</td><td>12 isolated files</td><td class="num">62.3 KB</td><td class="num">0.59</td><td><code>results/qwen3.5-9b-4bit/t1–t12_solution.md</code></td></tr>
-    <tr><td><strong>Gemma 4 E4B 4-bit</strong></td><td>Local 4B MLX 4-bit (oMLX, Mac mini M4)</td><td>12 isolated files</td><td class="num">18.5 KB</td><td class="num">1.68</td><td><code>results/gemma4-e4b-4bit/T1–T12_solution.md</code></td></tr>
+    <tr><td><strong>Gemini Neon</strong></td><td>Frontier Cloud Baseline (Google)</td><td>Single blind run</td><td class="num">22.8 KB</td><td class="num"><strong>2.63</strong></td><td><code>results/gemini-neon/gemini_answers.md</code></td></tr>
+    <tr><td><strong>Gemma 4 12B 4-bit</strong></td><td>HF: <a href="https://huggingface.co/mlx-community/gemma-4-12B-4bit" style="color:#1D4ED8;text-decoration:none;"><code>mlx-community/gemma-4-12B-4bit</code></a></td><td>12 isolated files</td><td class="num">23.5 KB</td><td class="num">1.74</td><td><code>results/gemma4-12b-4bit/T1–T12_answer.md</code></td></tr>
+    <tr><td><strong>Qwen 3.5 9B 4-bit</strong></td><td>HF: <a href="https://huggingface.co/mlx-community/Qwen3.5-9B-4bit" style="color:#1D4ED8;text-decoration:none;"><code>mlx-community/Qwen3.5-9B-4bit</code></a></td><td>12 isolated files</td><td class="num">62.3 KB</td><td class="num">0.59</td><td><code>results/qwen3.5-9b-4bit/t1–t12_solution.md</code></td></tr>
+    <tr><td><strong>Gemma 4 E4B 4-bit</strong></td><td>HF: <a href="https://huggingface.co/mlx-community/gemma-4-e4b-4bit" style="color:#1D4ED8;text-decoration:none;"><code>mlx-community/gemma-4-e4b-4bit</code></a></td><td>12 isolated files</td><td class="num">18.5 KB</td><td class="num">1.68</td><td><code>results/gemma4-e4b-4bit/T1–T12_solution.md</code></td></tr>
   </tbody>
 </table>
-<p style="font-size: 7.5pt; color: #475569; margin-top: -5px;">
-  <strong>Decoupled Local Testbed Architecture:</strong> <em>Inference Host:</em> Apple Mac mini M4 — Apple M4 SoC (10-core CPU: 4P+6E, 10-core GPU, 16-core Neural Engine), 16 GB LPDDR5X Unified Memory (120 GB/s), serving MLX-community 4-bit models via <strong>oMLX</strong>. <em>Client Host:</em> Lenovo ThinkBook 16p running <strong>Hermes</strong> over a private <strong>NetBird</strong> mesh VPN, dedicating the Mac mini's 16 GB Unified Memory solely to inference.
+<p style="font-size: 7.45pt; color: #475569; margin-top: -5px;">
+  <strong>Decoupled Local Testbed &amp; Model Provenance:</strong> <em>Inference Host:</em> Apple Mac mini M4 — Apple M4 SoC (10-core CPU: 4P+6E, 10-core GPU, 16-core Neural Engine), 16 GB LPDDR5X Unified Memory (120 GB/s), serving 4-bit Hugging Face (HF) <code>mlx-community</code> weights via <strong>oMLX</strong>. <em>Client Host:</em> Lenovo ThinkBook 16p running <strong>Hermes</strong> over <strong>NetBird</strong>, dedicating all 16 GB Unified Memory to inference.
 </p>
 
 <!-- ==================== METHODOLOGY & QUANTITATIVE RESULTS ==================== -->
@@ -901,8 +901,8 @@ html = f"""<!DOCTYPE html>
   <thead><tr><th>Product / Service</th><th>Role in This Evaluation</th></tr></thead>
   <tbody>
     <tr><td>Gemini Neon</td><td>Google's frontier cloud LLM evaluated here in an isolated blind session as the upper-bound reference ceiling (60/60).</td></tr>
-    <tr><td>Gemma 4 (12B / E4B)</td><td>Google's open-weight local LLM family evaluated here in 4-bit MLX mid-size (12B) and compact edge (E4B) builds.</td></tr>
-    <tr><td>Qwen 3.5 (9B)</td><td>Alibaba's open-weight 9-billion-parameter LLM evaluated here as a 4-bit MLX-community build.</td></tr>
+    <tr><td>Gemma 4 (12B / E4B)</td><td>Google's open-weight local LLM family sourced from Hugging Face (<a href="https://huggingface.co/mlx-community/gemma-4-12B-4bit" style="color:#1D4ED8;text-decoration:none;">gemma-4-12B-4bit</a> &amp; <a href="https://huggingface.co/mlx-community/gemma-4-e4b-4bit" style="color:#1D4ED8;text-decoration:none;">gemma-4-e4b-4bit</a>).</td></tr>
+    <tr><td>Qwen 3.5 (9B)</td><td>Alibaba's open-weight 9B parameter LLM sourced from Hugging Face (<a href="https://huggingface.co/mlx-community/Qwen3.5-9B-4bit" style="color:#1D4ED8;text-decoration:none;">mlx-community/Qwen3.5-9B-4bit</a>).</td></tr>
     <tr><td>oMLX</td><td>macOS local inference server exposing Apple MLX models over an OpenAI-compatible HTTP API.</td></tr>
     <tr><td>Hermes</td><td>Terminal-based AI agent harness executed on the Lenovo ThinkBook 16p client to administer benchmark prompts.</td></tr>
     <tr><td>NetBird / WireGuard</td><td>Private peer-to-peer mesh VPN platform built on WireGuard cryptography, linking client and Mac mini inference host.</td></tr>
